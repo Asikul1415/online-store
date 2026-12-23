@@ -1,11 +1,16 @@
 package main
 
-import "log"
+import (
+	"log"
+	"net/http"
+)
 
 func main() {
 	start()
 }
 
 func start() {
-	log.Println("Hello world")
+	http.Handle("/", http.FileServer(http.Dir("./")))
+
+	log.Fatal(http.ListenAndServe(":3000", nil))
 }
