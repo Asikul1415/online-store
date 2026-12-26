@@ -10,7 +10,8 @@ func main() {
 }
 
 func start() {
-	http.Handle("/", http.FileServer(http.Dir("./")))
+	http.Handle("/", http.FileServer(http.Dir("./build")))
+	http.Handle("/assets", http.FileServer(http.Dir("./build/assets")))
 
 	log.Fatal(http.ListenAndServe(":3000", nil))
 }
